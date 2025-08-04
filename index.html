@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eventos Institucionales</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Slick Carousel -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .layout {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #1e1e2f;
+      color: white;
+      padding: 20px;
+      overflow-y: auto;
+      box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    .sidebar h2 {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu li {
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background-color: #2a2a40;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: background 0.3s, transform 0.2s;
+      position: relative;
+    }
+
+    .menu li:hover {
+      background-color: #3b3b5c;
+      transform: scale(1.02);
+    }
+
+    .submenu {
+      list-style: none;
+      padding: 10px;
+      margin-top: 8px;
+      background-color: #33334d;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .submenu li {
+      font-size: 0.9em;
+      padding: 10px;
+      background-color: #4a4a6a;
+      margin-top: 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #fff;
+      transition: background 0.2s;
+    }
+
+    .submenu li:hover {
+      background-color: #5e5e84;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .content {
+      flex: 1;
+      padding: 30px;
+      background-color: #f8f9fa;
+      overflow-y: auto;
+    }
+
+    .carousel {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .carousel .slick-slide {
+      transition: transform 0.5s ease;
+      padding: 0 10px;
+    }
+
+    .carousel .slick-slide img {
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 600px;
+      height: auto;
+      max-height: 450px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .carousel .slick-active img {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2 class="text-center">Eventos Institucionales</h2>
+      <ul class="menu">
+        <li onclick="toggleSubmenu('submenu-marzo')">Marzo
+          <ul id="submenu-marzo" class="submenu">
+            <li onclick="showCarousel('Marzo', '17')">APERTURA DEL AÑO ESCOLAR 2025</li>
+            <li onclick="showCarousel('Marzo', '20')">DONACION CAMISEA</li>
+            <li onclick="showCarousel('Marzo', '21')">FERIA DE MATERIALES ESCOLARES</li>
+            <li onclick="showCarousel('Marzo', '24')">ENTREGA KITS A ESTUDIANTES</li>
+          </ul>
+        </li>
+        <!--<li onclick="toggleSubmenu('submenu-abril')">Abril
+          <ul id="submenu-abril" class="submenu">
+            <li onclick="showCarousel('Abril', '5')">5</li>
+          </ul>
+        </li>-->
+        <li onclick="toggleSubmenu('submenu-mayo')">Mayo
+          <ul id="submenu-mayo" class="submenu">
+            <li onclick="showCarousel('Mayo', '06 y 07')">JUEGOS ESCOLARES DEPORTIVOS Y PARADEPORTIVOS ETAPA INSTITUCIONAL</li>
+            <li onclick="showCarousel('Mayo', '09')">ACTUACION DIA DE LA MADRE</li>
+            <li onclick="showCarousel('Mayo', '15')">JURAMENTACION DE POLICIAS ESCOLARES Y BRIGADIERES</li>
+            <li onclick="showCarousel('Mayo', '20')">TALLER DE FORTALECIMIENTO DE COMPETENCIA TIC</li>
+            <li onclick="showCarousel('Mayo', '28')">JURAMENTACION DE BRIGADAS</li>
+            <li onclick="showCarousel('Mayo', '29')">I SIMULACRO DE SISMO NIVEL INSTITUCIONAL</li>
+            <li onclick="showCarousel('Mayo', '30')">I SIMULACRO DE SISMO NIVEL NACIONAL</li>
+          </ul>
+        </li>
+        <li onclick="toggleSubmenu('submenu-junio')">Junio
+          <ul id="submenu-junio" class="submenu">
+            <li onclick="showCarousel('Junio', '13')">DIA DEL PADRE</li>
+            <li onclick="showCarousel('Junio', '30')">EL PERÚ LEE</li>
+          </ul>
+        </li>
+        <li onclick="toggleSubmenu('submenu-julio')">Julio
+          <ul id="submenu-julio" class="submenu">
+            <li onclick="showCarousel('Julio', '04')">DIA DEL MAESTRO</li>
+            <li onclick="showCarousel('Julio', '09')">FERIA DE CIENCIAS</li>
+            <li onclick="showCarousel('Julio', '10')">ONEM</li>
+            <li onclick="showCarousel('Julio', '21')">CONCURSOR INSTITUCIONAL JOSÉ FAUSTINO SÁNCHES CARRIÓN</li>
+            <li onclick="showCarousel('Julio', '22')">DIA DEL LOGRO</li>
+            <li onclick="showCarousel('Julio', '.25.')">FESTIVAL GASTRONÓMICO</li>
+            <li onclick="showCarousel('Julio', '25')">VIDA ACTIVA</li>
+          </ul>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div id="carousel-container" class="text-center">
+        <h4>Selecciona una fecha para ver las imágenes</h4>
+      </div>
+    </main>
+  </div>
+
+  <!-- jQuery + Bootstrap + Slick -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+
+  <script>
+    function toggleSubmenu(monthId) {
+      const submenu = document.getElementById(monthId);
+      submenu.style.display = submenu.style.display === "block" ? "none" : "block";
+    }
+
+    function showCarousel(month, day) {
+      const container = document.getElementById("carousel-container");
+      container.innerHTML = `<h2 class="mb-4">Fotos del ${day} de ${month}</h2><div class='carousel'></div>`;
+      const carousel = container.querySelector('.carousel');
+
+      let images = [];
+
+      if (month === 'Marzo' && day === '20') {
+      for (let i = 1; i <= 39; i++) {
+      images.push(`${i}.jpg`);
+      }
+    } else if (month === 'Marzo' && day === '21') {
+    for (let i = 1; i <= 25; i++) {
+      images.push(`IMAGEN${i}.jpg`);
+    }
+  } else if (month === 'Marzo' && day === '17') {
+    for (let i = 1; i <= 10; i++) {
+      images.push(`FINAL ${i}.jpg`);
+    }
+  } else if (month === 'Marzo' && day === '24') {
+    for (let i = 1; i <= 20; i++) {
+      images.push(`IMG1 (${i}).jpg`);
+    }
+    images.push(`Video1.mp4`);
+  }else if (month === 'Mayo' && day === '06 y 07') {
+  for (let i = 1; i <= 91; i++) {
+    images.push(`MAYO06Y07 (${i}).jpg`);
+  }
+  }else if (month === 'Mayo' && day === '09') {
+  for (let i = 1; i <= 49; i++) {
+    images.push(`MAYO09 (${i}).jpg`);
+  }
+  }else if (month === 'Mayo' && day === '15') {
+  for (let i = 1; i <= 43; i++) {
+    images.push(`MAYO15 (${i}).jpg`);
+  }
+  }else if (month === 'Mayo' && day === '20') {
+  for (let i = 1; i <= 8; i++) {
+    images.push(`MAYO20 (${i}).jpg`);
+  }
+  }else if (month === 'Mayo' && day === '28') {
+  for (let i = 1; i <= 72; i++) {
+    images.push(`MAYO28 (${i}).jpg`);
+  }
+  }else if (month === 'Mayo' && day === '29') {
+  for (let i = 1; i <= 42; i++) {
+    images.push(`MAYO29 (${i}).jpg`);
+  }
+  }else if (month === 'Mayo' && day === '30') {
+  for (let i = 1; i <= 64; i++) {
+    images.push(`MAYO30 (${i}).jpeg`);
+  }
+  }else if (month === 'Junio' && day === '13') {
+  for (let i = 1; i <= 231; i++) {
+    images.push(`JUNIO13 (${i}).jpeg`);
+  }
+  }else if (month === 'Junio' && day === '30') {
+  for (let i = 1; i <= 58; i++) {
+    images.push(`JUNIO30 (${i}).jpeg`);
+  }
+  }else if (month === 'Julio' && day === '04') {
+  for (let i = 1; i <= 58; i++) {
+    images.push(`JULIO04 (${i}).jpeg`);
+  }
+  }else if (month === 'Julio' && day === '04') {
+  for (let i = 1; i <= 21; i++) {
+    images.push(`JULIO04 (${i}).jpeg`);
+  }
+  }else if (month === 'Julio' && day === '09') {
+  for (let i = 1; i <= 73; i++) {
+    images.push(`JULIO09 (${i}).jpeg`);
+  }
+  }else if (month === 'Julio' && day === '10') {
+  for (let i = 1; i <= 73; i++) {
+    images.push(`JULIO10 (${i}).jpeg`);
+  }
+  }else if (month === 'Julio' && day === '21') {
+  for (let i = 1; i <= 73; i++) {
+    images.push(`JULIO21 (${i}).jpeg`);
+  }
+    images.push(`img/Video1.mp4`);
+  }else if (month === 'Julio' && day === '22') {
+  for (let i = 1; i <= 235; i++) {
+    images.push(`JULIO22 (${i}).jpeg`);
+  }
+  }else if (month === 'Julio' && day === '.25.') {
+  for (let i = 1; i <= 52; i++) {
+    images.push(`JULIO25_1 (${i}).jpeg`);
+  }
+  }else if (month === 'Julio' && day === '25') {
+  for (let i = 1; i <= 17; i++) {
+    images.push(`JULIO25_2 (${i}).jpeg`);
+  }
+  }
+      if (images.length > 0) {
+      images.forEach(src => {
+      let wrapper = document.createElement("div");
+      wrapper.style.textAlign = "center";
+
+      if (src.endsWith('.mp4')) {
+        const video = document.createElement("video");
+        video.src = src;
+        video.controls = true;
+        video.style.maxWidth = "600px";
+        video.style.maxHeight = "450px";
+        video.style.borderRadius = "10px";
+        video.style.boxShadow = "0 5px 15px rgba(0, 0, 0, 0.15)";
+        video.style.display = "block";
+        video.style.margin = "0 auto";
+        wrapper.appendChild(video);
+      } else {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = src;
+        wrapper.appendChild(img);
+      }
+
+  carousel.appendChild(wrapper);
+});
+        $(carousel).slick({
+          infinite: true,
+          autoplay: true,
+          dots: true,
+          arrows: true,
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          speed: 600,
+          fade: false,
+        });
+      } else {
+        carousel.innerHTML = "<div class='alert alert-warning'>No hay imágenes disponibles para esta fecha.</div>";
+      }
+    }
+    window.addEventListener('keydown', function (e) {
+      const keys = ['ArrowLeft', 'ArrowRight'];
+      if (keys.includes(e.key)) {
+        const carousel = document.querySelector('.carousel.slick-initialized');
+        if (carousel) e.preventDefault();
+      }
+    }, { passive: false });
+  </script>
+</body>
+</html>
